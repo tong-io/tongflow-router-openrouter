@@ -1,6 +1,6 @@
 # tongflow-api-openrouter-free
 
-Official TongFlow plugin. Routes text generation through [OpenRouter](https://openrouter.ai)'s **free** models — the default `gen-text` provider that ships with TongFlow.
+Official [TongFlow](https://github.com/tong-io/tongflow) plugin. Routes text generation through [OpenRouter](https://openrouter.ai)'s **free** models — the default `gen-text` provider that ships with TongFlow.
 
 ## Capabilities
 
