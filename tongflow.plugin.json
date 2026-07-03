@@ -1,0 +1,22 @@
+{
+    "env": [
+        {
+            "key": "OPENROUTER_API_KEY",
+            "required": true,
+            "description": "OpenRouter API key (free models still need one)",
+            "url": "https://openrouter.ai/keys"
+        },
+        {
+            "key": "OPENROUTER_FREE_MODEL",
+            "description": "Override the default free model"
+        },
+        {
+            "key": "OPENROUTER_HTTP_REFERER",
+            "description": "Sent as HTTP-Referer for OpenRouter attribution"
+        },
+        {
+            "key": "OPENROUTER_APP_TITLE",
+            "description": "Sent as X-Title for OpenRouter attribution"
+        }
+    ]
+}
