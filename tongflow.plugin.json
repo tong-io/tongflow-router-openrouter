@@ -1,4 +1,9 @@
 {
+    "plugin": {
+        "name": "OpenRouter (Free)",
+        "description": "Text generation through OpenRouter's free models — TongFlow's default text provider.",
+        "icon": "/plugins/tongflow-api-openrouter-free.svg"
+    },
     "env": [
         {
             "key": "OPENROUTER_API_KEY",
