@@ -88,14 +88,40 @@ def _env(name: str) -> str:
     return (os.environ.get(name) or "").strip()
 
 
+# Cached live catalog of OpenRouter model ids (fetched once per process). The
+# picker list is only a curated shortlist — OpenRouter rotates models weekly, so
+# a picked id outside the shortlist is accepted as long as the live catalog
+# knows it, rather than hard-failing on a fresh id.
+_CATALOG_IDS: set[str] | None = None
+
+
+def _catalog_ids() -> set[str]:
+    global _CATALOG_IDS
+    if _CATALOG_IDS is None:
+        ids: set[str] = set()
+        try:
+            obj = json.loads(
+                urlopen(f"{OPENROUTER_BASE_URL}/models", timeout=15).read().decode("utf-8", errors="replace")  # noqa: S310
+            )
+            for m in obj.get("data") or []:
+                mid = m.get("id") if isinstance(m, dict) else None
+                if isinstance(mid, str) and mid:
+                    ids.add(mid)
+        except (HTTPError, URLError, ValueError, TimeoutError) as e:
+            log.warning("could not fetch OpenRouter catalog: %s", e)
+        _CATALOG_IDS = ids
+    return _CATALOG_IDS
+
+
 def _active_model(slot: str, env_override: str = "") -> str:
     models = TONGFLOW_SLOT_MODELS[slot]
     if _REQUEST_MODEL:
-        if _REQUEST_MODEL not in models:
-            raise RuntimeError(
-                f"unknown model {_REQUEST_MODEL!r} for {slot}; available: {', '.join(models)}"
-            )
-        return _REQUEST_MODEL
+        if _REQUEST_MODEL in models or _REQUEST_MODEL in _catalog_ids():
+            return _REQUEST_MODEL
+        raise RuntimeError(
+            f"unknown model {_REQUEST_MODEL!r} for {slot} (not in the picker list "
+            f"or the live OpenRouter catalog)"
+        )
     if env_override:
         return env_override
     return models[0]
