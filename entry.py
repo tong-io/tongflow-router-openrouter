@@ -88,6 +88,12 @@ def _env(name: str) -> str:
     return (os.environ.get(name) or "").strip()
 
 
+def _model_override() -> str:
+    # OPENROUTER_MODEL is the current name; OPENROUTER_FREE_MODEL is accepted for
+    # backwards compatibility with the old plugin id.
+    return _env("OPENROUTER_MODEL") or _env("OPENROUTER_FREE_MODEL")
+
+
 # Cached live catalog of OpenRouter model ids (fetched once per process). The
 # picker list is only a curated shortlist — OpenRouter rotates models weekly, so
 # a picked id outside the shortlist is accepted as long as the live catalog
@@ -287,7 +293,7 @@ def gen_text(input: GenTextInput) -> GenTextOutput:
         f"{input.userPrompt or ''}\n\nUser input: {input.text}\n\n"
         "Note: output only the requested answer. Do not include any other content."
     )
-    answer = _chat_text(model=_active_model("gen-text", _env("OPENROUTER_FREE_MODEL")), user_message=user_message)
+    answer = _chat_text(model=_active_model("gen-text", _model_override()), user_message=user_message)
     return GenTextOutput(success=True, text=answer)
 
 
@@ -330,7 +336,7 @@ def _build_split_user_message(input: SplitTextInput) -> str:
 @node_slot(NodeSlots.SPLIT_TEXT)
 def split_text(input: SplitTextInput) -> SplitTextOutput:
     raw = _chat_text(
-        model=_active_model("split-text", _env("OPENROUTER_FREE_MODEL")),
+        model=_active_model("split-text", _model_override()),
         user_message=_build_split_user_message(input),
     )
     try:
@@ -347,7 +353,7 @@ def combine_text(input: CombineTextInput) -> CombineTextOutput:
         f"{input.userPrompt or ''}\n\nUser input: {joined}\n\n"
         "Note: output only the requested answer. Do not include any other content."
     )
-    answer = _chat_text(model=_active_model("combine-text", _env("OPENROUTER_FREE_MODEL")), user_message=user_message)
+    answer = _chat_text(model=_active_model("combine-text", _model_override()), user_message=user_message)
     return CombineTextOutput(success=True, text=answer)
 
 

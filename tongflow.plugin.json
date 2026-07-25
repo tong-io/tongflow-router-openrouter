@@ -1,8 +1,8 @@
 {
     "plugin": {
-        "name": "OpenRouter (Free)",
+        "name": "OpenRouter",
         "description": "OpenRouter: text (free by default), vision, image, audio understanding and transcription via a per-node model picker.",
-        "icon": "/plugins/tongflow-api-openrouter-free.svg"
+        "icon": "/plugins/tongflow-api-openrouter.svg"
     },
     "env": [
         {
@@ -12,8 +12,8 @@
             "url": "https://openrouter.ai/keys"
         },
         {
-            "key": "OPENROUTER_FREE_MODEL",
-            "description": "Override the default free model"
+            "key": "OPENROUTER_MODEL",
+            "description": "Optional: force a default model id when no per-node model is picked (OPENROUTER_FREE_MODEL still works)"
         },
         {
             "key": "OPENROUTER_HTTP_REFERER",
