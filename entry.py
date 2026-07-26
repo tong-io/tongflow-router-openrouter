@@ -48,27 +48,13 @@ OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 # Text slots default to a FREE model to honour the plugin's "free" identity and
 # avoid surprise billing; paid frontier models are offered as options. OpenRouter
 # rotates point-versions weekly — re-check `/api/v1/models` before release.
-_TEXT_MODELS = [
-    "nvidia/nemotron-3-super-120b-a12b:free",
-    "google/gemma-4-31b-it:free",
-    "openai/gpt-oss-20b:free",
-    "google/gemini-3.5-flash",
-    "openai/gpt-5.5",
-    "anthropic/claude-opus-4.8",
-    "anthropic/claude-sonnet-4.6",
-    "x-ai/grok-4.5",
-    "deepseek/deepseek-v4-pro",
-    "deepseek/deepseek-r1",
-    "qwen/qwen3.7-plus",
-    "moonshotai/kimi-k3",
-    "z-ai/glm-5.2",
-    "meta-llama/llama-3.3-70b-instruct",
-]
-
+# NOTE: the scanner reads this by AST without importing the module, so every
+# value MUST be a pure list-of-string literal — no variable references. The
+# text-slot list is repeated verbatim for that reason.
 TONGFLOW_SLOT_MODELS = {
-    "gen-text": _TEXT_MODELS,
-    "split-text": _TEXT_MODELS,
-    "combine-text": _TEXT_MODELS,
+    "gen-text": ["nvidia/nemotron-3-super-120b-a12b:free", "google/gemma-4-31b-it:free", "openai/gpt-oss-20b:free", "google/gemini-3.5-flash", "openai/gpt-5.5", "anthropic/claude-opus-4.8", "anthropic/claude-sonnet-4.6", "x-ai/grok-4.5", "deepseek/deepseek-v4-pro", "deepseek/deepseek-r1", "qwen/qwen3.7-plus", "moonshotai/kimi-k3", "z-ai/glm-5.2", "meta-llama/llama-3.3-70b-instruct"],
+    "split-text": ["nvidia/nemotron-3-super-120b-a12b:free", "google/gemma-4-31b-it:free", "openai/gpt-oss-20b:free", "google/gemini-3.5-flash", "openai/gpt-5.5", "anthropic/claude-opus-4.8", "anthropic/claude-sonnet-4.6", "x-ai/grok-4.5", "deepseek/deepseek-v4-pro", "deepseek/deepseek-r1", "qwen/qwen3.7-plus", "moonshotai/kimi-k3", "z-ai/glm-5.2", "meta-llama/llama-3.3-70b-instruct"],
+    "combine-text": ["nvidia/nemotron-3-super-120b-a12b:free", "google/gemma-4-31b-it:free", "openai/gpt-oss-20b:free", "google/gemini-3.5-flash", "openai/gpt-5.5", "anthropic/claude-opus-4.8", "anthropic/claude-sonnet-4.6", "x-ai/grok-4.5", "deepseek/deepseek-v4-pro", "deepseek/deepseek-r1", "qwen/qwen3.7-plus", "moonshotai/kimi-k3", "z-ai/glm-5.2", "meta-llama/llama-3.3-70b-instruct"],
     "image-gen-text": ["google/gemini-3.5-flash", "nvidia/nemotron-nano-12b-v2-vl:free", "google/gemma-4-31b-it:free", "openai/gpt-5.5", "anthropic/claude-opus-4.8", "x-ai/grok-4.5", "qwen/qwen3.6-plus"],
     "image-describe": ["google/gemini-3.5-flash", "nvidia/nemotron-nano-12b-v2-vl:free", "openai/gpt-5.5", "anthropic/claude-opus-4.8", "qwen/qwen3.6-plus"],
     "video-gen-text": ["google/gemini-3.5-flash", "google/gemini-3.6-flash", "qwen/qwen3.6-plus", "minimax/minimax-m3", "bytedance-seed/seed-2.0-mini", "z-ai/glm-4.6v"],
