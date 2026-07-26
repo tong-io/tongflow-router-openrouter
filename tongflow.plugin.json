@@ -2,7 +2,7 @@
     "plugin": {
         "name": "OpenRouter",
         "description": "OpenRouter: text (free by default), vision, image, audio understanding and transcription via a per-node model picker.",
-        "icon": "/plugins/tongflow-api-openrouter.svg"
+        "icon": "/plugins/tongflow-router-openrouter.svg"
     },
     "env": [
         {

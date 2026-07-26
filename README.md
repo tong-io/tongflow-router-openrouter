@@ -1,11 +1,11 @@
-# tongflow-api-openrouter
+# tongflow-router-openrouter
 
 Official [TongFlow](https://github.com/tong-io/tongflow) plugin for
 [OpenRouter](https://openrouter.ai). Exposes OpenRouter's catalog through a
 per-node **model picker** — text (free by default), vision, image, audio
 understanding and transcription.
 
-> Formerly `tongflow-api-openrouter-free`. "Free" is now just one of the model
+> Formerly `tongflow-api-openrouter-free` (then `tongflow-api-openrouter`). "Free" is now just one of the model
 > options; text slots still default to a free model to avoid surprise billing.
 
 ## Capabilities
