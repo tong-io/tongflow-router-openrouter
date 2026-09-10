@@ -10,7 +10,60 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from tongflow.node_slots import NodeSlots
-from tongflow.slots import node_slot
+from tongflow.slots import current_params, node_slot
+
+
+def _adv(name: str, default):
+    """Advanced-section override (``TONGFLOW_SLOT_PARAMS``) or the plugin default."""
+    v = current_params().get(name)
+    if v is None:
+        return default
+    if isinstance(default, bool):
+        return bool(v)
+    if isinstance(default, int):
+        return int(v)
+    if isinstance(default, float):
+        return float(v)
+    return v
+
+# Per-run knobs offered under the node's collapsed "Advanced" section.
+# Pure literal (the platform scanner reads it by AST, never imports this
+# module). Values reach the handlers via current_params(); an untouched
+# control is absent there and falls back to the plugin default.
+TONGFLOW_SLOT_PARAMS = {
+    "gen-text": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+    "split-text": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+    "combine-text": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+    "image-describe": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+    "video-describe": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+    "audio-describe": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+    "image-gen-text": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+    "video-gen-text": {
+        "temperature": {"type": "number", "min": 0.0, "max": 2.0, "step": 0.1, "label": "Temperature"},
+        "reasoning_effort": {"type": "select", "options": ["none", "minimal", "low", "medium", "high"], "label": "Reasoning effort", "description": "Passed as OpenRouter's unified `reasoning.effort`."},
+    },
+}
 from tongflow.protocol import asset, prompt_media_to_bytes
 from tongflow.models.gen_text import GenTextInput, GenTextOutput
 from tongflow.models.split_text import SplitTextInput, SplitTextOutput
@@ -167,6 +220,11 @@ def _chat(
     *, model: str, messages: List[Dict[str, Any]], modalities: List[str] | None = None
 ) -> Dict[str, Any]:
     payload: Dict[str, Any] = {"model": model, "messages": messages}
+    adv = current_params()
+    if adv.get("temperature") is not None:
+        payload["temperature"] = float(adv["temperature"])
+    if adv.get("reasoning_effort"):
+        payload["reasoning"] = {"effort": str(adv["reasoning_effort"])}
     if modalities:
         payload["modalities"] = modalities
     body = _post(
